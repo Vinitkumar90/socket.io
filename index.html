@@ -1,0 +1,49 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chat app</h1>
+    <div id="displayMessage"
+    style="width: 50vw; height: 50vh; background-color: cornflowerblue; margin-bottom: 20px;"
+    ></div>
+    <input type="text" placeholder="type your msg here" id="messageInput" style="width: 50vw; height: 10vh; margin-bottom: 20px;">
+    <button >send</button>
+    <button class="del">delete all</button>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();  //default to the host of index.html localhost:3000 pe request that handles socket connection
+        
+        const messageInput = document.querySelector("#messageInput");
+        const messageBox = document.querySelector("#displayMessage")
+        document.querySelector("button").addEventListener("click",sendMessage)
+        document.querySelector(".del").addEventListener("click",delkro)
+
+        function delkro(){
+            messageBox.textContent = "";
+        }
+
+        function sendMessage(){
+            const msg = messageInput.value;
+            socket.emit("message",msg)
+            const messageSent = document.createElement("div");
+            messageSent.textContent = msg;
+            messageSent.style.textAlign = "right"
+            messageBox.appendChild(messageSent);
+            messageInput.value = "";
+        }
+
+        socket.on("new-message",(data)=>{
+           const element =  document.createElement("div");
+           element.textContent = data;
+            messageBox.appendChild(element);
+        })
+
+
+    </script>
+</body>
+</html>
